@@ -1,10 +1,52 @@
-git log --oneline
-git checkout <commit-ya-mwanzo> -- .
-git commit -m "Rudisha mwonekano wa mwanzo"
-git push
- 
+// app/page.tsx - Isacomic GSM Style
+"use client";
+import { useState } from "react";
 
+const comics = [
+  { id: 1, title: "Isacomics: Mwanzo", author: "Isaac Mtemi", year: "2026", genre: "Action", rating: "4.9", img: "https://picsum.photos/300/400?1", views: "12.5K", status: "Inaendelea" },
+  { id: 2, title: "Dar City Nights", author: "Isaac Mtemi", year: "2025", genre: "Drama", rating: "4.8", img: "https://picsum.photos/300/400?2", views: "9.2K", status: "Imekamilika" },
+  { id: 3, title: "Mtemi Legends", author: "Isaac Mtemi", year: "2026", genre: "Fantasy", rating: "5.0", img: "https://picsum.photos/300/400?3", views: "20K", status: "Mpya" },
+];
 
+const brands = ["Action", "Drama", "Fantasy", "Comedy", "Horror", "Sci-Fi"];
+
+export default function Home() {
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("Zote");
+  const filtered = comics.filter(c =>
+    c.title.toLowerCase().includes(search.toLowerCase()) &&
+    (filter === "Zote" || c.genre === filter)
+  );
+
+  return (
+    <div className="min-h-screen bg-[#f2f2f2] text-[#222] font-sans">
+      {/* TOP BAR kama GSM */}
+      <div className="bg-[#d35400] text-white text-xs flex justify-between px-4 py-1">
+        <span>ISACOMIC.VERCEL.APP</span><span>LOGIN | SIGN UP</span>
+      </div>
+
+      {/* HEADER */}
+      <header className="bg-[#333] text-white px-4 py-3 flex flex-col md:flex-row gap-3 items-center justify-between sticky top-0 z-50">
+        <h1 className="text-2xl font-black tracking-tight">ISA<span className="text-[#e67e22]">COMIC</span> <span className="text-xs font-normal bg-[#e67e22] px-1">.com</span></h1>
+        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Tafuta comic..." className="w-full md:w-[400px] px-3 py-2 rounded text-black outline-none" />
+        <nav className="flex gap-4 text-sm font-bold"><span>HOME</span><span>COMICS</span><span>NEWS</span><span>REVIEWS</span></nav>
+      </header>
+
+      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-4 p-3">
+        {/* SIDEBAR - BRANDS kama GSM */}
+        <aside className="w-full md:w-[220px] bg-white border shrink-0 h-fit">
+          <h2 className="bg-[#e67e22] text-white font-bold px-3 py-2 text-sm">GENRE - CHAGUA</h2>
+          <button onClick={() => setFilter("Zote")} className="block w-full text-left px-3 py-2 border-b hover:bg-orange-50 font-bold">Zote</button>
+          {brands.map(b => (
+            <button key={b} onClick={() => setFilter(b)} className={block w-full text-left px-3 py-2 border-b hover:bg-orange-50 ${filter === b ? "text-[#d35400] font-bold" : ""}}>{b}</button>
+          ))}
+          <div className="p-3 bg-yellow-50 text-xs"><b>TOP YA WIKI</b><p className="mt-1">1. Mtemi Legends - 20K views</p><p>2. Isacomics: Mwanzo - 12.5K</p></div>
+        </aside>
+
+        {/* MAIN */}
+        <main className="flex-1">
+          <div className="bg-white border p-3 flex justify-between items-center">
+            <h2 className="font-black text-lg
    
 
 
