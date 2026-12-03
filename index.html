@@ -1,52 +1,114 @@
-// app/page.tsx - Isacomic GSM Style
-"use client";
-import { useState } from "react";
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISACOMIC - Fuatilia Mzigo Wako</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif}
+  body{background:#fff;color:#0033A0}
+  /* HEADER - BLUE */
+  header{background:#0033A0;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
+  header b{font-size:22px;letter-spacing:1px}
+  header b span{color:#FFCC00}
+  nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px}
+  .wa-btn{background:#FFCC00;color:#0033A0;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:14px}
+  /* HERO - WHITE SIMPLE */
+  .hero{text-align:center;padding:45px 20px 30px}
+  .hero h1{font-size:32px;margin-bottom:10px}
+  .hero p{color:#333;font-size:16px;margin-bottom:20px}
+  .track-box{max-width:520px;margin:0 auto;display:flex;gap:8px}
+  .track-box input{flex:1;padding:14px;border:2px solid #0033A0;border-radius:8px;font-size:16px;outline:none}
+  .track-box button{background:#FFCC00;color:#0033A0;border:none;padding:14px 22px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:16px}
+  #result{margin-top:18px;font-weight:bold;color:#0033A0;min-height:24px}
+  /* SERVICES */
+  .services{display:flex;gap:15px;justify-content:center;flex-wrap:wrap;padding:30px 20px}
+  .card{border:1px solid #e0e0e0;border-radius:10px;padding:20px;width:280px;text-align:center}
+  .card h3{margin-bottom:8px}
+  .card p{color:#444;font-size:14px;line-height:1.5}
+  .card .icon{font-size:32px;margin-bottom:10px}
+  /* HOW IT WORKS */
+  .how{background:#F4F7FF;padding:30px 20px;text-align:center}
+  .how h2{margin-bottom:18px}
+  .steps{display:flex;gap:15px;justify-content:center;flex-wrap:wrap}
+  .step{background:#fff;border-radius:10px;padding:18px;width:220px}
+  .step b{color:#FFCC00;background:#0033A0;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-bottom:8px}
+  .step p{color:#444;font-size:14px}
+  /* FOOTER - BLUE */
+  footer{background:#0033A0;color:#fff;text-align:center;padding:25px 20px}
+  footer a{color:#FFCC00;font-weight:bold;text-decoration:none}
+  footer p{margin:6px 0;font-size:14px}
+  @media(max-width:600px){nav{display:none}.track-box{flex-direction:column}}
+</style>
+</head>
+<body>
 
-const comics = [
-  { id: 1, title: "Isacomics: Mwanzo", author: "Isaac Mtemi", year: "2026", genre: "Action", rating: "4.9", img: "https://picsum.photos/300/400?1", views: "12.5K", status: "Inaendelea" },
-  { id: 2, title: "Dar City Nights", author: "Isaac Mtemi", year: "2025", genre: "Drama", rating: "4.8", img: "https://picsum.photos/300/400?2", views: "9.2K", status: "Imekamilika" },
-  { id: 3, title: "Mtemi Legends", author: "Isaac Mtemi", year: "2026", genre: "Fantasy", rating: "5.0", img: "https://picsum.photos/300/400?3", views: "20K", status: "Mpya" },
-];
+<header>
+  <b>ISA<span>COMIC</span></b>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#services">Services</a>
+    <a href="#tracking">Tracking</a>
+    <a href="#">Contact</a>
+  </nav>
+  <a class="wa-btn" href="https://wa.me/255618612488">WhatsApp 0618612488</a>
+</header>
 
-const brands = ["Action", "Drama", "Fantasy", "Comedy", "Horror", "Sci-Fi"];
+<section class="hero" id="tracking">
+  <h1>Fuatilia Mzigo Wako</h1>
+  <p>Weka namba yako ya mzigo / Bill of Lading ili kuona mzigo uko wapi.</p>
+  <div class="track-box">
+    <input id="trackInput" type="text" placeholder="Mfano: ISAC-12345">
+    <button onclick="track()">TRACK</button>
+  </div>
+  <div id="result"></div>
+  <p style="font-size:13px;color:#666;margin-top:10px">Msaada haraka? WhatsApp: <a href="https://wa.me/255618612488" style="color:#0033A0;font-weight:bold">0618612488</a></p>
+</section>
 
-export default function Home() {
-  const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState("Zote");
-  const filtered = comics.filter(c =>
-    c.title.toLowerCase().includes(search.toLowerCase()) &&
-    (filter === "Zote" || c.genre === filter)
-  );
+<section class="services" id="services">
+  <div class="card">
+    <div class="icon">✈️</div>
+    <h3>Air Freight</h3>
+    <p>Mizigo ya ndege kutoka China na Ulaya. Haraka na salama.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🚢</div>
+    <h3>Sea Freight</h3>
+    <p>Makontena na magari kutoka China hadi Bandari ya Dar es Salaam.</p>
+  </div>
+  <div class="card">
+    <div class="icon">🚚</div>
+    <h3>Clearing & Delivery</h3>
+    <p>Tunakusaidia clearing bandarini na kukuletea mzigo mlangoni.</p>
+  </div>
+</section>
 
-  return (
-    <div className="min-h-screen bg-[#f2f2f2] text-[#222] font-sans">
-      {/* TOP BAR kama GSM */}
-      <div className="bg-[#d35400] text-white text-xs flex justify-between px-4 py-1">
-        <span>ISACOMIC.VERCEL.APP</span><span>LOGIN | SIGN UP</span>
-      </div>
+<section class="how">
+  <h2>Jinsi Inavyofanya Kazi</h2>
+  <div class="steps">
+    <div class="step"><b>1</b><h4>Weka Namba</h4><p>Weka namba yako ya mzigo uliyopewa.</p></div>
+    <div class="step"><b>2</b><h4>Angalia Uko Wapi</h4><p>Unaona mzigo uko China, baharini au bandarini.</p></div>
+    <div class="step"><b>3</b><h4>Pokea Mzigo</h4><p>Tunakujulisha ukifika na kukuletea.</p></div>
+  </div>
+</section>
 
-      {/* HEADER */}
-      <header className="bg-[#333] text-white px-4 py-3 flex flex-col md:flex-row gap-3 items-center justify-between sticky top-0 z-50">
-        <h1 className="text-2xl font-black tracking-tight">ISA<span className="text-[#e67e22]">COMIC</span> <span className="text-xs font-normal bg-[#e67e22] px-1">.com</span></h1>
-        <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Tafuta comic..." className="w-full md:w-[400px] px-3 py-2 rounded text-black outline-none" />
-        <nav className="flex gap-4 text-sm font-bold"><span>HOME</span><span>COMICS</span><span>NEWS</span><span>REVIEWS</span></nav>
-      </header>
+<footer>
+  <p><b>ISACOMIC - Shipping & Logistics</b></p>
+  <p>WhatsApp / Simu: <a href="https://wa.me/255618612488">0618612488</a></p>
+  <p>Dar es Salaam, Tanzania</p>
+</footer>
 
-      <div className="max-w-[1200px] mx-auto flex flex-col md:flex-row gap-4 p-3">
-        {/* SIDEBAR - BRANDS kama GSM */}
-        <aside className="w-full md:w-[220px] bg-white border shrink-0 h-fit">
-          <h2 className="bg-[#e67e22] text-white font-bold px-3 py-2 text-sm">GENRE - CHAGUA</h2>
-          <button onClick={() => setFilter("Zote")} className="block w-full text-left px-3 py-2 border-b hover:bg-orange-50 font-bold">Zote</button>
-          {brands.map(b => (
-            <button key={b} onClick={() => setFilter(b)} className={block w-full text-left px-3 py-2 border-b hover:bg-orange-50 ${filter === b ? "text-[#d35400] font-bold" : ""}}>{b}</button>
-          ))}
-          <div className="p-3 bg-yellow-50 text-xs"><b>TOP YA WIKI</b><p className="mt-1">1. Mtemi Legends - 20K views</p><p>2. Isacomics: Mwanzo - 12.5K</p></div>
-        </aside>
+<script>
+function track(){
+  var v = document.getElementById('trackInput').value.trim();
+  var r = document.getElementById('result');
+  if(!v){ r.innerText = 'Tafadhali weka namba ya mzigo kwanza.'; return; }
+  r.innerText = 'Mzigo ' + v + ' - Uko kwenye mfumo. Tafadhali WhatsApp 0618612488 kwa update ya sasa.';
+}
+</script>
 
-        {/* MAIN */}
-        <main className="flex-1">
-          <div className="bg-white border p-3 flex justify-between items-center">
-            <h2 className="font-black text-lg
+</body>
+</html>
    
 
 
